@@ -32,3 +32,10 @@ spec:
             severity: critical
           annotations:
             summary: "geth-dev 블록 생성이 6분째 멈춤"
+        - alert: GethNotServing
+          expr : kube_statefulset_status_replicas_ready{namespace="default",statefulset="geth-dev"} < 1
+          for : 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "geth-dev에 READY인 파드가 없움.Service로 RPC가 닿지 않는 상태"
